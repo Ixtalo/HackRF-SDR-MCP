@@ -1,0 +1,42 @@
+[project]
+name = "hackrf-sdr-mcp"
+version = "1.0.0"
+description = "RX-only MCP server for HackRF One"
+authors = [{ name = "Ixtalo", email = "ixtalo@users.noreply.github.com" }]
+requires-python = ">=3.12,<4.0"
+dependencies = [
+    "mcp>=1.2,<2.0",
+    "pydantic>=2.9,<3.0",
+    "loguru>=0.7,<0.8",
+    "typer>=0.29.5,<0.30.0",
+    "rich>=15.0.0,<16.0.0",
+    "pydantic-settings>=2.16.4,<3.0.0",
+    "json5>=0.17.3,<0.18.0",
+]
+
+[project.scripts]
+sdr-mcp = "sdr_mcp.cli:app"
+
+[tool.poetry]
+packages = [{ include = "sdr_mcp" }]
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^8.3"
+ruff = "^0.8"
+
+[tool.poetry.group.demo]
+optional = true
+
+[tool.poetry.group.demo.dependencies]
+obsws-python = "^1.7"
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]

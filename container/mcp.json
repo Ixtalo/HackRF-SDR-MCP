@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "hackrf-sdr": {
+      "type": "stdio",
+      "command": "python",
+      "args": ["-m", "sdr_mcp.server"],
+      "env": {
+        "SDR_RUNS_ROOT": "/data/sdr_runs",
+        "SDR_MAX_DISK_GIB": "5.0"
+      }
+    }
+  }
+}

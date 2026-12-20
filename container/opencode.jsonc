@@ -1,0 +1,15 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "servers": {
+      "hackrf-sdr": {
+        "type": "local",
+        "command": ["python", "-m", "sdr_mcp.server"],
+        "environment": {
+          "SDR_RUNS_ROOT": "/data/sdr_runs",
+          "SDR_MAX_DISK_GIB": "5.0"
+        }
+      }
+    }
+  }
+}

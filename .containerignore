@@ -1,0 +1,13 @@
+.git/
+.devcontainer/
+.venv/
+.pytest_cache/
+.ruff_cache/
+__pycache__/
+*.py[cod]
+sdr_runs/
+*.log
+repomix-*.xml
+tests/
+docs/
+.sdr_home/

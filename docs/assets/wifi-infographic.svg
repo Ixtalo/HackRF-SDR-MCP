@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-label="2.4 GHz Wi-Fi Spectrum Summary (2400-2485 MHz)">
+<defs>
+<linearGradient id="heroGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+<stop offset="0%" stop-color="#13233a"/>
+<stop offset="100%" stop-color="#0f2b1f"/>
+</linearGradient>
+<style type="text/css"><![CDATA[
+text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
+.title { fill: #f0f6fc; font-size: 36px; font-weight: 800; }
+.meta { fill: #8b949e; font-size: 18px; }
+.badge-text { fill: #3fb950; font-size: 15px; font-weight: 700; letter-spacing: 0.6px; }
+.kicker { fill: #58a6ff; font-size: 16px; font-weight: 700; letter-spacing: 1.4px; }
+.hero-rec { fill: #ffffff; font-size: 44px; font-weight: 800; }
+.hero-sub { fill: #c9d1d9; font-size: 22px; }
+.card-title { fill: #f0f6fc; font-size: 26px; font-weight: 800; }
+.card-meta { fill: #8b949e; font-size: 16px; }
+.card-val { fill: #e6edf3; font-size: 20px; font-weight: 700; }
+.axis { fill: #8b949e; font-size: 16px; }
+.ch-label { fill: #c9d1d9; font-size: 16px; font-weight: 700; }
+.callout { fill: #f0f6fc; font-size: 16px; font-weight: 700; }
+.legend { fill: #c9d1d9; font-size: 16px; }
+]]></style>
+</defs>
+<rect width="1920" height="1080" fill="#0d1117"/>
+<text x="64" y="62" class="title">2.4 GHz Wi-Fi Spectrum Summary (2400-2485 MHz)</text>
+<text x="64" y="90" class="meta">HackRF-SDR-MCP  |  run_id: sweep_f1f57380  |  52 frequency bins</text>
+<rect x="1608" y="34" width="248" height="42" rx="21" fill="#0f2b1f" stroke="#2ea043" stroke-width="2"/>
+<text x="1732" y="61" text-anchor="middle" class="badge-text">RX-ONLY | TX DISABLED</text>
+<rect x="64" y="120" width="1792" height="172" rx="18" fill="url(#heroGrad)" stroke="#2ea043" stroke-width="2.5"/>
+<text x="960" y="166" text-anchor="middle" class="kicker">RECOMMENDATION</text>
+<text x="960" y="226" text-anchor="middle" class="hero-rec">Recommended: Wi-Fi Ch 6 (2437 MHz)  |  Zigbee Ch 26 (2480 MHz)</text>
+<text x="960" y="268" text-anchor="middle" class="hero-sub">Ch 6 is quietest (1.3% burst duty, avg -63.8 dB). Strongest signal on 2411.7 MHz (-33.5 dB, Ch 1 busiest).</text>
+<rect x="64.0" y="320" width="342.4" height="148" rx="14" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+<text x="86.0" y="362" class="card-title">Ch 1</text>
+<text x="86.0" y="386" class="card-meta">2412 MHz</text>
+<rect x="272.4" y="340" width="114" height="28" rx="14" fill="#9e6a03" fill-opacity="0.28" stroke="#d29922" stroke-width="1.2"/>
+<text x="329.4" y="359" text-anchor="middle" fill="#d29922" font-size="13" font-weight="700">MODERATE</text>
+<text x="86.0" y="424" class="card-val">Max -33.5 dB  |  Avg -62.8 dB</text>
+<text x="86.0" y="450" class="card-meta">Burst duty: 6.3% (11/12 bins)</text>
+<rect x="426.4" y="320" width="342.4" height="148" rx="14" fill="#161b22" stroke="#3fb950" stroke-width="2.5"/>
+<text x="448.4" y="362" class="card-title">Ch 6</text>
+<text x="448.4" y="386" class="card-meta">2437 MHz</text>
+<rect x="634.8" y="340" width="114" height="28" rx="14" fill="#238636" fill-opacity="0.28" stroke="#3fb950" stroke-width="1.2"/>
+<text x="691.8" y="359" text-anchor="middle" fill="#3fb950" font-size="13" font-weight="700">BEST / QUIET</text>
+<text x="448.4" y="424" class="card-val">Max -50.8 dB  |  Avg -63.8 dB</text>
+<text x="448.4" y="450" class="card-meta">Burst duty: 1.3% (9/12 bins)</text>
+<rect x="788.8" y="320" width="342.4" height="148" rx="14" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+<text x="810.8" y="362" class="card-title">Ch 11</text>
+<text x="810.8" y="386" class="card-meta">2462 MHz</text>
+<rect x="997.2" y="340" width="114" height="28" rx="14" fill="#9e6a03" fill-opacity="0.28" stroke="#d29922" stroke-width="1.2"/>
+<text x="1054.2" y="359" text-anchor="middle" fill="#d29922" font-size="13" font-weight="700">MODERATE</text>
+<text x="810.8" y="424" class="card-val">Max -35.0 dB  |  Avg -63.9 dB</text>
+<text x="810.8" y="450" class="card-meta">Burst duty: 2.4% (10/12 bins)</text>
+<rect x="1151.2" y="320" width="342.4" height="148" rx="14" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+<text x="1173.2" y="362" class="card-title">Ch 13</text>
+<text x="1173.2" y="386" class="card-meta">2472 MHz (overlaps Ch 11)</text>
+<rect x="1359.6" y="340" width="114" height="28" rx="14" fill="#238636" fill-opacity="0.28" stroke="#3fb950" stroke-width="1.2"/>
+<text x="1416.6" y="359" text-anchor="middle" fill="#3fb950" font-size="13" font-weight="700">QUIET</text>
+<text x="1173.2" y="424" class="card-val">Max -35.0 dB  |  Avg -64.2 dB</text>
+<text x="1173.2" y="450" class="card-meta">Burst duty: 1.3% (8/12 bins)</text>
+<rect x="1513.6" y="320" width="342.4" height="148" rx="14" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+<text x="1535.6" y="362" class="card-title">RF Baseline</text>
+<text x="1535.6" y="396" class="card-meta">Noise floor: -71.1 dB</text>
+<text x="1535.6" y="422" class="card-meta">Threshold: -63.1 dB</text>
+<text x="1535.6" y="448" class="card-meta">Peak: 2411.7 MHz (-33.5 dB)</text>
+<rect x="64" y="496" width="1792" height="526" rx="16" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+<text x="148" y="534" fill="#f0f6fc" font-size="22" font-weight="700">Annotated Spectrum Sweep (max_db vs. avg_db)</text>
+<line x1="1546" y1="527" x2="1574" y2="527" stroke="#3fb950" stroke-width="4"/>
+<text x="1582" y="533" class="legend">max_db</text>
+<line x1="1674" y1="527" x2="1702" y2="527" stroke="#58a6ff" stroke-width="3.5"/>
+<text x="1710" y="533" class="legend">avg_db</text>
+<rect x="148" y="558" width="1670" height="408" fill="#0d1117" stroke="#30363d" stroke-width="1"/>
+<rect x="187.3" y="558" width="392.9" height="408" fill="#58a6ff" fill-opacity="0.07"/>
+<text x="383.8" y="582" text-anchor="middle" fill="#8b949e" class="ch-label">Ch 1</text>
+<rect x="678.5" y="558" width="392.9" height="408" fill="#3fb950" fill-opacity="0.18"/>
+<text x="874.9" y="582" text-anchor="middle" fill="#3fb950" class="ch-label">Cleanest: Ch 6</text>
+<rect x="1169.6" y="558" width="392.9" height="408" fill="#58a6ff" fill-opacity="0.07"/>
+<text x="1366.1" y="582" text-anchor="middle" fill="#8b949e" class="ch-label">Ch 11</text>
+<rect x="1366.1" y="558" width="392.9" height="408" fill="#58a6ff" fill-opacity="0.07"/>
+<text x="1562.6" y="602" text-anchor="middle" fill="#8b949e" class="ch-label">Ch 13</text>
+<line x1="148" y1="966.0" x2="1818" y2="966.0" stroke="#30363d" stroke-width="1" stroke-opacity="0.55"/>
+<text x="134" y="972.0" text-anchor="end" class="axis">-80 dB</text>
+<line x1="148" y1="894.4" x2="1818" y2="894.4" stroke="#30363d" stroke-width="1" stroke-opacity="0.55"/>
+<text x="134" y="900.4" text-anchor="end" class="axis">-70 dB</text>
+<line x1="148" y1="822.8" x2="1818" y2="822.8" stroke="#30363d" stroke-width="1" stroke-opacity="0.55"/>
+<text x="134" y="828.8" text-anchor="end" class="axis">-60 dB</text>
+<line x1="148" y1="751.3" x2="1818" y2="751.3" stroke="#30363d" stroke-width="1" stroke-opacity="0.55"/>
+<text x="134" y="757.3" text-anchor="end" class="axis">-50 dB</text>
+<line x1="148" y1="679.7" x2="1818" y2="679.7" stroke="#30363d" stroke-width="1" stroke-opacity="0.55"/>
+<text x="134" y="685.7" text-anchor="end" class="axis">-40 dB</text>
+<line x1="148" y1="608.1" x2="1818" y2="608.1" stroke="#30363d" stroke-width="1" stroke-opacity="0.55"/>
+<text x="134" y="614.1" text-anchor="end" class="axis">-30 dB</text>
+<line x1="148.0" y1="558" x2="148.0" y2="966" stroke="#30363d" stroke-width="1" stroke-opacity="0.35"/>
+<text x="148.0" y="992" text-anchor="middle" class="axis">2400</text>
+<line x1="540.9" y1="558" x2="540.9" y2="966" stroke="#30363d" stroke-width="1" stroke-opacity="0.35"/>
+<text x="540.9" y="992" text-anchor="middle" class="axis">2420</text>
+<line x1="933.9" y1="558" x2="933.9" y2="966" stroke="#30363d" stroke-width="1" stroke-opacity="0.35"/>
+<text x="933.9" y="992" text-anchor="middle" class="axis">2440</text>
+<line x1="1326.8" y1="558" x2="1326.8" y2="966" stroke="#30363d" stroke-width="1" stroke-opacity="0.35"/>
+<text x="1326.8" y="992" text-anchor="middle" class="axis">2460</text>
+<line x1="1719.8" y1="558" x2="1719.8" y2="966" stroke="#30363d" stroke-width="1" stroke-opacity="0.35"/>
+<text x="1719.8" y="992" text-anchor="middle" class="axis">2480</text>
+<text x="983.0" y="1014" text-anchor="middle" class="axis">Frequency (MHz)</text>
+<line x1="148" y1="902.3" x2="1818" y2="902.3" stroke="#8b949e" stroke-width="2" stroke-dasharray="8,6"/>
+<text x="1806" y="922.3" text-anchor="end" fill="#8b949e" font-size="15" font-weight="700">Noise floor: -71.1 dB</text>
+<line x1="148" y1="845.0" x2="1818" y2="845.0" stroke="#f85149" stroke-width="2" stroke-dasharray="8,6"/>
+<text x="1806" y="837.0" text-anchor="end" fill="#ff7b72" font-size="15" font-weight="700">Threshold: -63.1 dB</text>
+<polyline fill="none" stroke="#58a6ff" stroke-width="3" stroke-opacity="0.88" points="148.0,854.1 180.7,854.7 213.5,835.9 246.2,851.3 279.0,849.7 311.7,833.4 344.5,835.5 377.2,835.7 410.0,845.2 442.7,836.4 475.5,840.1 508.2,850.4 540.9,848.8 573.7,850.6 606.4,853.7 639.2,862.5 671.9,861.9 704.7,836.2 737.4,843.4 770.2,858.1 802.9,851.5 835.6,848.5 868.4,852.0 901.1,854.1 933.9,850.8 966.6,854.6 999.4,843.3 1032.1,855.3 1064.9,850.0 1097.6,849.2 1130.4,839.9 1163.1,848.8 1195.8,851.3 1228.6,837.6 1261.3,850.5 1294.1,848.4 1326.8,861.4 1359.6,863.7 1392.3,837.0 1425.1,857.9 1457.8,850.4 1490.5,845.9 1523.3,844.7 1556.0,863.1 1588.8,862.8 1621.5,842.2 1654.3,858.7 1687.0,861.0 1719.8,852.8 1752.5,857.8 1785.3,842.7 1818.0,859.8"/>
+<polyline fill="none" stroke="#3fb950" stroke-width="3.6" points="148.0,798.9 180.7,771.4 213.5,713.7 246.2,654.6 279.0,681.8 311.7,670.7 344.5,644.8 377.2,633.2 410.0,659.3 442.7,663.8 475.5,657.6 508.2,670.2 540.9,768.0 573.7,791.6 606.4,780.3 639.2,791.8 671.9,798.0 704.7,788.9 737.4,783.0 770.2,776.5 802.9,766.7 835.6,779.5 868.4,790.1 901.1,768.5 933.9,757.1 966.6,776.7 999.4,787.3 1032.1,764.6 1064.9,801.4 1097.6,773.1 1130.4,785.3 1163.1,743.1 1195.8,679.1 1228.6,715.7 1261.3,681.3 1294.1,673.2 1326.8,670.5 1359.6,669.2 1392.3,643.5 1425.1,725.9 1457.8,707.5 1490.5,669.6 1523.3,789.1 1556.0,796.2 1588.8,803.9 1621.5,781.3 1654.3,775.2 1687.0,762.1 1719.8,777.7 1752.5,788.4 1785.3,783.6 1818.0,787.2"/>
+<circle cx="377.2" cy="633.2" r="7" fill="#f85149" stroke="#0d1117" stroke-width="2.5"/>
+<text x="377.2" y="630.0" text-anchor="start" class="callout">Strongest peak: 2411.7 MHz (-33.5 dB)</text>
+<circle cx="1392.3" cy="643.5" r="5.5" fill="#ffa657" stroke="#0d1117" stroke-width="2.5"/>
+<text x="1392.3" y="630.0" text-anchor="middle" class="callout">2463.3 MHz (-35.0 dB)</text>
+<circle cx="1163.1" cy="743.1" r="5.5" fill="#ffa657" stroke="#0d1117" stroke-width="2.5"/>
+<text x="1163.1" y="725.1" text-anchor="middle" class="callout">2451.7 MHz (-48.9 dB)</text>
+<circle cx="933.9" cy="757.1" r="5.5" fill="#ffa657" stroke="#0d1117" stroke-width="2.5"/>
+<text x="933.9" y="739.1" text-anchor="middle" class="callout">2440.0 MHz (-50.8 dB)</text>
+<text x="960" y="1058" text-anchor="middle" class="meta">HackRF One (1-6000 MHz, passive RX-only)  |  Generated from stored sweep sweep_f1f57380</text>
+</svg>

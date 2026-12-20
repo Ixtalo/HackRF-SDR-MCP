@@ -1,0 +1,94 @@
+{
+  // Development on Linux with rootless podman, CPU only.
+  // VS Code setting required on the host: "dev.containers.dockerPath": "podman"
+  //
+  // Project-independent: everything specific lives in Dockerfile, post-create.sh, and pyproject.toml.
+  "name": "${localWorkspaceFolderBasename}",
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+  // Runs on the host before the container is created: bind-mount sources must exist,
+  // otherwise podman silently creates directories in their place
+  "initializeCommand": "mkdir -p \"$HOME/.cache/pip\" \"$HOME/.cache/pypoetry\" \"$HOME/.claude\" \"$HOME/.gemini\" \"${localWorkspaceFolder}/.devcontainer/.claude-container\" && touch -a \"$HOME/.claude/CLAUDE.md\" \"$HOME/.gemini/GEMINI.md\" \"$HOME/.gitconfig\"",
+  "runArgs": [
+    // Rootless podman: map the host user to 'vscode' (uid 1000) so bind-mounted files keep their owner
+    "--userns=keep-id:uid=1000,gid=1000",
+    // No privilege escalation inside the container (disables sudo; system packages belong in the Dockerfile)
+    "--security-opt=no-new-privileges",
+    // Unmask /proc so bubblewrap can mount a fresh procfs: required for the Claude Code
+    // Bash sandbox ("bwrap: Can't mount proc"). Only /proc, so /sys/firmware and friends
+    // stay masked. Rootless, so /proc/sys etc. remain unwritable for the host user anyway.
+    "--security-opt=unmask=/proc/*",
+    // Share the host's network: services on the host (Ollama on localhost:11434) are
+    // reachable as localhost, without port forwarding. Also exposes every other
+    // host-local service to the container.
+    "--network=host",
+    // Bind-mount host USB bus with dev + rslave for live HackRF One hotplug (unplug/swap antenna/replug without rebuild)
+    // and keep host supplementary groups (e.g. plugdev) for rootless podman access
+    "--volume=/dev/bus/usb:/dev/bus/usb:rw,dev,rslave",
+    "--group-add=keep-groups"
+  ],
+  // Reaps zombie processes of subprocess-spawning tools
+  "init": true,
+  "containerUser": "vscode",
+  "remoteUser": "vscode",
+  "updateRemoteUserUID": false,
+  "mounts": [
+    // Download caches shared with the host and all other dev containers, so wheels and
+    // models are fetched only once. Mounted per directory instead of all of ~/.cache:
+    // ~/.cache also holds credentials (huggingface/token) and unrelated application data.
+    "source=${localEnv:HOME}/.cache/pip,target=/home/vscode/.cache/pip,type=bind",
+    "source=${localEnv:HOME}/.cache/pypoetry,target=/home/vscode/.cache/pypoetry,type=bind",
+    // Share only the user CLAUDE.md, read-only (nothing executable like hooks)
+    "source=${localEnv:HOME}/.claude/CLAUDE.md,target=${containerWorkspaceFolder}/.devcontainer/.claude-container/CLAUDE.md,type=bind,readonly",
+    // Git identity from the host (read-only)
+    "source=${localEnv:HOME}/.gitconfig,target=/home/vscode/.gitconfig,type=bind,readonly",
+    // Persist Antigravity / Gemini session tokens and MCP configs across container rebuilds
+    "source=antigravity-config,target=/home/vscode/.gemini,type=volume",
+    // Share only the user GEMINI.md, read-only (overlaid onto the volume above)
+    "source=${localEnv:HOME}/.gemini/GEMINI.md,target=/home/vscode/.gemini/GEMINI.md,type=bind,readonly",
+    "source=antigravity-xdg,target=/home/vscode/.config/antigravity,type=volume"
+  ],
+  // Container-only Claude Code config dir, inside the bind-mounted workspace (separate
+  // login and settings from the host)
+  "containerEnv": {
+    "CLAUDE_CONFIG_DIR": "${containerWorkspaceFolder}/.devcontainer/.claude-container"
+  },
+  // Installation steps (incl. seeding the container-only Claude settings) live in the
+  // script, not in this file.
+  "postCreateCommand": "./.devcontainer/post-create.sh",
+  // Extensions start only after the dependencies are installed, so the Python extension
+  // finds a complete environment
+  "waitFor": "postCreateCommand",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "ms-python.vscode-pylance",
+        "charliermarsh.ruff",
+        "tamasfe.even-better-toml",
+        "timonwong.shellcheck",
+        "anthropic.claude-code",
+        "VizzleTF.geminicommit",
+        "Google.google-antigravity"
+      ],
+      "settings": {
+        // The workspace also contains the host's ./.venv; pin the container interpreter
+        "python.defaultInterpreterPath": "/opt/venv/bin/python",
+        "[python]": {
+          "editor.defaultFormatter": "charliermarsh.ruff",
+          "editor.formatOnSave": true,
+          "editor.codeActionsOnSave": {
+            "source.organizeImports": "explicit"
+          }
+        },
+        "files.watcherExclude": {
+          "**/.venv/**": true
+        },
+        "search.exclude": {
+          "**/.venv": true
+        }
+      }
+    }
+  }
+}
