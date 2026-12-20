@@ -14,6 +14,12 @@ Local stdio Model Context Protocol (MCP) server for passive, strictly receive-on
 
 ## Demo
 
+
+
+https://github.com/user-attachments/assets/84567ad3-c2d6-44e5-a99f-a74c071e978b
+
+
+
 Passive 2.4 GHz Wi-Fi channel occupancy scan (`2400-2485 MHz`, 8 s, `bin_mhz=2.0`, `snr_threshold_db=8.0`) run via `agy` inside rootless Podman against a live HackRF One:
 
 ![HackRF-SDR-MCP 2.4 GHz Wi-Fi scan result](docs/assets/wifi-recommendation.png)
